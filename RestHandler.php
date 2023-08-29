@@ -97,21 +97,21 @@ public function GenOtp($requestvalidationtoken,$httpMethod,$absolutePath,$functi
     }
 }
 
-public function VerOtp($requestvalidationtoken,$httpMethod,$absolutePath,$functionName,$data,$exception){
-    $rvtparam = $this->GetRequestValidationTokenDetails($requestvalidationtoken);
-    $casservicedata = new CasServiceData($this->c, $rvtparam['clientAppId']);
-    $rvt = $this->ValidateRequestValidationToken($requestvalidationtoken,$httpMethod,$absolutePath,$casservicedata);
-    if($rvt == true){
-        if(!empty($phone_number) && !empty($client_otp)){
-            $otp_validation = $casservicedata->VerifyOtp($phone_number, $client_otp, $otp, $salt);
-            return $otp_validation;
-            
+    public function VerOtp($requestvalidationtoken, $httpMethod, $absolutePath, $functionName, $data, $exception)
+    {
+        $rvtparam = $this->GetRequestValidationTokenDetails($requestvalidationtoken);
+        $casservicedata = new CasServiceData($this->c, $rvtparam['clientAppId']);
+        $rvt = $this->ValidateRequestValidationToken($requestvalidationtoken, $httpMethod, $absolutePath, $casservicedata);
+        if ($rvt == true) {
+            if (!empty($phone_number) && !empty($client_otp)) {
+                $otp_validation = $casservicedata->VerifyOtp($phone_number, $client_otp, $otp, $salt);
+                return $otp_validation;
+
+            }
+
+
         }
-
-        
-}
-
-
+    
 
 //// PART 2.   GET USER DETAILS WITH JWT TOKEN AND SECRET KEY ///
 public function GetUserDetails($requestvalidationtoken,$httpMethod,$absolutePath,$jwtToken,$functionName,$data,$exception)

@@ -254,7 +254,7 @@ om.initial_name,om.officer_id,om.first_name,om.last_name,om.first_name_hi,om.las
         else {
         return false ;   
         }
-     return false;  
+     return false;
     }
     //// PART : 4
     public function GetOfficerOrgSectorMappingDetails($officerid)
