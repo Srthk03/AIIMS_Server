@@ -90,6 +90,12 @@ public function GenOtp($requestvalidationtoken,$httpMethod,$absolutePath,$functi
         if($rvt == true){
             if(!empty($phone_number) && !empty($client_otp)){
                 $otp = $casservicedata->GenerateOtp($phone_number);
+
+                $statusCode = 200;
+                $successMessage = "OTP Generated";
+
+                $this->SendSuccessMessage($statusCode,$successMessage ,$functionName,$exception ,$casservicedata);
+
             // }
 
         }
@@ -105,7 +111,7 @@ public function GenOtp($requestvalidationtoken,$httpMethod,$absolutePath,$functi
         if ($rvt == true) {
             if (!empty($phone_number) && !empty($client_otp)) {
                 $otp_validation = $casservicedata->VerifyOtp($phone_number, $client_otp, $otp, $salt);
-                return $otp_validation;
+                this->SendSuccessMessage($statusCode,$successMessage ,$functionName,$otp_validation, $exception ,$casservicedata);
 
             }
 
