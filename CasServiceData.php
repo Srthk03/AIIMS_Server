@@ -74,13 +74,13 @@ Class CasServiceData{
         
 
         if($result == 1){
-            echo "executed";
-            return true;
+            //echo "executed";
+            return json_encode(true);
 
         }
         else{
-            echo "not executed";
-            return false;
+            //echo "not executed";
+            return json_encode(false);
 
         }
         
@@ -102,10 +102,10 @@ Class CasServiceData{
             $otp_hash = hash('sha512', $otp);
             $verification_otp = hash('sha512', $otp_hash.$salt);
             if($verification_otp === $client_otp){
-                return true;
+                return json_encode(true);
             }
             else{
-                return false;
+                return json_encode(false);
             }
             
 
