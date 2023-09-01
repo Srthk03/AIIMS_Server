@@ -75,12 +75,12 @@ Class CasServiceData{
 
         if($result == 1){
             //echo "executed";
-            return json_encode(true);
+            return true;
 
         }
         else{
             //echo "not executed";
-            return json_encode(false);
+            return false;
 
         }
         
